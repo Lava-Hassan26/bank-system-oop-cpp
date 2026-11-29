@@ -7,7 +7,7 @@
 class clsLoginRegisterScreen : protected clsScreen
 {
 private:
-    static void PrintRegistersInfoHeader()
+    static void _PrintRegistersInfoHeader()
     {
         cout << setw(8) << left << "" << "\n\t___________________________________________________________________________________________\n\n";
         cout << setw(8) << left << "" << "| " << left << setw(30) << "DateTime";
@@ -15,6 +15,14 @@ private:
         cout << "| " << left << setw(10) << "Password";
         cout << "| " << left << setw(12) << "Permissions";
         cout << setw(8) << left << "" << "\n\t___________________________________________________________________________________________\n";
+    }
+
+    static void _PrintLoginRegisterRecordLine(clsUser::stLoginRegisterRecord& record)
+    {
+        cout << setw(8) << left << "" << "| " << setw(30) << left << record.dateTime;
+        cout << "| " << setw(20) << left << record.username;
+        cout << "| " << setw(10) << left << record.password;
+        cout << "| " << setw(12) << left << record.permissions << endl;
     }
 
 public:
@@ -30,19 +38,17 @@ public:
 
         _DrawScreenHeader(title, subTitle);
 
-        PrintRegistersInfoHeader();
+        _PrintRegistersInfoHeader();
 
-        if (vLoginRegisterRecord.size() == 0)
-            cout << "\t\t\t\tNo Register Available In the System!\n";
-
+        if (vLoginRegisterRecord.empty())
+        {
+            cout << "\n" << setw(8) << left << "" << "No login registers available in the system.\n\n";
+        }
         else
         {
-            for (clsUser::stLoginRegisterRecord& user : vLoginRegisterRecord)
+            for (clsUser::stLoginRegisterRecord& record : vLoginRegisterRecord)
             {
-                cout << setw(8) << left << "" << "| " << setw(30) << left << user.dateTime;
-                cout << "| " << setw(20) << left << user.username;
-                cout << "| " << setw(10) << left << user.password;
-                cout << "| " << setw(12) << left << user.permissions<< endl;
+                _PrintLoginRegisterRecordLine(record);
             }
         }
         cout << setw(8) << left << "" << "\n\t___________________________________________________________________________________________\n\n";
