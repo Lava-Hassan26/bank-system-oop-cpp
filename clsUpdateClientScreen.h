@@ -42,15 +42,17 @@ public:
         if (!clsScreen::CheckAccessRights(clsUser::pUpdateClientInfo))
             return;
         _DrawScreenHeader("\tUpdate Client Screen");
-        string accountNumber = clsInputValidation::ReadString("\nEnter account number: ");
 
-        while (!clsBankClient::IsClientExists(accountNumber))
+        string accountNumber = clsInputValidation::ReadString("\nEnter account number: ");
+        clsBankClient client = clsBankClient::Find(accountNumber);
+
+        while (client.IsEmpty())
         {
             cout << "\nInvalid! Account number not found!\n";
             accountNumber = clsInputValidation::ReadString("\nEnter account number: ");
-        }
+            client = clsBankClient::Find(accountNumber);
+        }    
 
-        clsBankClient client = clsBankClient::Find(accountNumber);
         _PrintClientCard(client);
 
         cout << "\n\nUpdate Client Info:";
@@ -59,14 +61,20 @@ public:
         cout << "\n____________________\n";
 
         clsBankClient::enSaveResultsMode saveResultsMode = client.Save();
-
-        if (saveResultsMode == clsBankClient::enSaveResultsMode::svSucceeded)
+        switch (saveResultsMode)
         {
-            cout << "\nClient info updated successfully\n";
+        case clsBankClient::enSaveResultsMode::svSucceeded:
+            cout << "\nClient info updated successfully.\n";
             _PrintClientCard(client);
-        }
+            break;
 
-        if (saveResultsMode == clsBankClient::enSaveResultsMode::svFailedEmptyObject)
-            cout << "\nUpdating client info failed\n";
+        case clsBankClient::enSaveResultsMode::svFailedEmptyObject:
+            cout << "\nUpdating client info failed.\n";
+            break;
+
+        case clsBankClient::enSaveResultsMode::svFailedAccountExists:
+            cout << "\nError! Account cannot be saved because the account number is already used.\n";
+            break;
+        }
     }
 };
