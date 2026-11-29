@@ -10,10 +10,7 @@ class clsWithdrawScreen : protected clsScreen
 private:
     static string _ReadAccountNumber()
     {
-        string accountNumber = "";
-        accountNumber = clsInputValidation::ReadString("Enter the account number: ");
-
-        return accountNumber;
+        return clsInputValidation::ReadString("Enter the account number: ");
     }
 
     static void _PrintClientCard(clsBankClient& client)
@@ -31,31 +28,45 @@ private:
         cout << "\n***************************************\n\n";
     }
 
+    static double _ReadWithdrawAmount(double currentBalance)
+    {
+        cout << "\nEnter Withdraw Amount: ";
+        double amount = clsInputValidation::ReadDoubleNumber();
+
+        while (amount <= 0 || amount > currentBalance)
+        {
+            if (amount <= 0)
+            {
+                cout << "Invalid amount! Please enter a positive number: ";
+            }
+            else
+            {
+                cout << "The amount exceeds the balance. Enter a smaller amount: ";
+            }
+            amount = clsInputValidation::ReadDoubleNumber();
+        }
+
+        return amount;
+    }
+
 public:
     static void WithdrawScreen()
     {
         _DrawScreenHeader("\t   Withdraw Screen");
 
         string accountNumber = _ReadAccountNumber();
+        clsBankClient client = clsBankClient::Find(accountNumber);
 
-        while (!clsBankClient::IsClientExists(accountNumber))
+        while (client.IsEmpty())
         {
             cout << "\nClient with account number " << accountNumber << " not found!\n\n";
             accountNumber = _ReadAccountNumber();
+            client = clsBankClient::Find(accountNumber);
         }
 
-        clsBankClient client = clsBankClient::Find(accountNumber);
         _PrintClientCard(client);
 
-        double withdrawAmount = 0;
-        do 
-        {
-            if (withdrawAmount > client.GetBalance())
-                cout << "\nThe Amount Exceeds the Balance!\n";
-
-            cout << "\nEnter Withdraw Amount: ";
-            withdrawAmount = clsInputValidation::ReadDoubleNumber();
-        } while (withdrawAmount > client.GetBalance());
+        double withdrawAmount = _ReadWithdrawAmount(client.GetBalance());
 
         char userChoice = 'y';
         cout << "Are you sure you want to withdraw this amount? [y/n]? ";
@@ -63,10 +74,17 @@ public:
 
         if (tolower(userChoice) == 'y')
         {
-            client.Withdraw(withdrawAmount);
-            cout << "\nWithdraw Done successfully!\n\n";
+            if (client.Withdraw(withdrawAmount))
+            {
+                cout << "\nWithdraw done successfully.\n";
+                cout << "New Account Balance: " << client.GetBalance() << "\n\n";
+            }
+            else
+            {
+                cout << "\nError! Unable to complete withdrawal.\n\n";
+            }
         }
         else
-            cout << "\nWithdraw Cancelled!\n\n";
+            cout << "\nWithdraw cancelled.\n\n";
     }
 };
