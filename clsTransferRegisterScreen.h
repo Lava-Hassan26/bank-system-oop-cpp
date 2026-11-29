@@ -22,6 +22,17 @@ private:
         cout << setw(8) << left << "" << "\n\t__________________________________________________________________________________________________________________________________\n";
     }
 
+    static void _PrintTransferRegisterRecordLine(clsBankClient::stTransferRegister& record)
+    {
+        cout << setw(8) << left << "" << "| " << setw(22) << left << record.dateTime;
+        cout << "| " << setw(15) << left << record.sourceAccountNo;
+        cout << "| " << setw(20) << left << record.destinationAccountNo;
+        cout << "| " << setw(10) << left << record.amount;
+        cout << "| " << setw(15) << left << record.sourceBalance;
+        cout << "| " << setw(20) << left << record.destinationBalance;
+        cout << "| " << setw(10) << left << record.username << endl;
+    }
+
 public:
 	static void TransferRegisterScreen()
 	{
@@ -34,22 +45,16 @@ public:
 
         _PrintRegistersInfoHeader();
 
-        if (vTransferRegisterRecord.size() == 0)
-            cout << "\t\t\t\tNo Register Available In the System!\n";
-
+        if (vTransferRegisterRecord.empty())
+        {
+            cout << "\n" << setw(8) << left << "" << "No transfer registers available in the system.\n\n";
+        }
         else
         {
             for (clsBankClient::stTransferRegister& record : vTransferRegisterRecord)
-            {
-                cout << setw(8) << left << "" << "| " << setw(22) << left << record.dateTime;
-                cout << "| " << setw(15) << left << record.sourceAccountNo;
-                cout << "| " << setw(20) << left << record.destinationAccountNo;
-                cout << "| " << setw(10) << left << record.amount;
-                cout << "| " << setw(15) << left << record.sourceBalance;
-                cout << "| " << setw(20) << left << record.destinationBalance;
-                cout << "| " << setw(10) << left << record.username << endl;
-            }
+                _PrintTransferRegisterRecordLine(record);
         }
+
         cout << setw(8) << left << "" << "__________________________________________________________________________________________________________________________________\n\n";
 	}
 };
