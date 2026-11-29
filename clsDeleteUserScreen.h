@@ -29,17 +29,17 @@ public:
         _DrawScreenHeader("\t  Delete User Screen");
 
         string username = clsInputValidation::ReadString("\nEnter username: ");
+        clsUser user = clsUser::Find(username);
 
-        while (!clsUser::IsUserExists(username))
+        while (user.IsEmpty())
         {
             cout << "\nInvalid! Username not found.\n";
             username = clsInputValidation::ReadString("\nEnter username: ");
+            user = clsUser::Find(username);
         }
-
-        clsUser user = clsUser::Find(username);
         _PrintUserCard(user);
 
-        char answer = 'y';
+        char answer = 'n';
 
         cout << "\nAre you sure you want to delete this user? [Y/N]? ";
         cin >> answer;
