@@ -10,45 +10,59 @@ class clsLoginScreen : protected clsScreen
 private:
 	static bool _Login()
 	{
-        bool isLoginFaild = false;
-        short counter = 3;
+        bool isLoginFailed = false;
+        const short maxLoginAttempts = 3;
+        short remainingAttempts = maxLoginAttempts;
         string username = "", password = "";
+
         do
         {
-            if (isLoginFaild)
+            if (isLoginFailed)
             {
                 system("cls");
                 _DrawScreenHeader("\t     Login Screen");
-                cout << "Invalid Username/Password!\n";
-                counter--;
-                cout << "You have " << counter << " trails\n";
-                if (counter == 0)
+                cout << "Invalid username/password!\n";
+                remainingAttempts--;
+
+                if (remainingAttempts == 0)
                 {
-                    cout << "\n\nYour account locked after 3 login faild trail(s)!\n\n\n";
+                    cout << "\n\nYour account is locked after " << maxLoginAttempts
+                        << " failed login attempts.\n\n\n";
                     return false;
                 }
+
+                cout << "You have " << remainingAttempts
+                    << (remainingAttempts == 1 ? " trial" : " trials")
+                    << " left.\n";
             }
 
             cout << "\nEnter username: ";
             cin >> username;
 
-            cout << "\nEnter Password: ";
+            cout << "\nEnter password: ";
             cin >> password;
 
             currentUser = clsUser::Find(username, password);
-            isLoginFaild = currentUser.IsEmpty();
+            isLoginFailed = currentUser.IsEmpty();
 
-        } while (isLoginFaild);
+        } while (isLoginFailed);
+
         currentUser.LoginRegister();
-        clsMainScreen::MainMenuScreen();
         return true;
 	}
 
 public:
 	static bool LoginScreen()
 	{
-		system("cls");
-		_DrawScreenHeader("\t     Login Screen");
-        return _Login();
+        system("cls");
+        _DrawScreenHeader("\t     Login Screen");
+
+        if (_Login())
+        {
+            clsMainScreen::MainMenuScreen();
+            return true;
+        }
+
+        return false;
 	}
 };
