@@ -21,12 +21,12 @@ class clsMainScreen :protected clsScreen
 private:
 	enum enMainMenu { ClientsList = 1, AddClient, DeleteClient, UpdateClient, FindClient, Transactions, ManageUsers,LoginRegister, Logout };
 
-    static void _LoginRegister()
+    static void _LoginRegisterScreen()
     {
         clsLoginRegisterScreen::ShowLoginRegistersListScreen();
     }
 
-    static void _Logout()
+    static void _LogoutScreen()
     {
         currentUser = clsUser::Find("", "");
     }
@@ -56,14 +56,14 @@ private:
         clsDeleteClientScreen::DeleteClientScreen();
     }
 
-    static void _AddNewClientsScreen()
+    static void _AddNewClientScreen()
     {
         clsAddNewClientScreen::AddNewClientScreen();
     }
 
     static void _ShowClientsListScreen()
     {
-        clsClientsListScreen::ShowClientsList();
+        clsClientsListScreen::ShowClientsListScreen();
     }
 
     static void _GoBackToMainMenu()
@@ -85,7 +85,7 @@ private:
 
         case enMainMenu::AddClient:
             system("cls");
-            _AddNewClientsScreen();
+            _AddNewClientScreen();
             _GoBackToMainMenu();
             break;
 
@@ -121,13 +121,13 @@ private:
 
         case enMainMenu::LoginRegister:
             system("cls");
-            _LoginRegister();
+            _LoginRegisterScreen();
             _GoBackToMainMenu();
             break;
 
         case enMainMenu::Logout:
             system("cls");
-           _Logout();
+           _LogoutScreen();
             break;
         }
     }
@@ -151,7 +151,7 @@ private:
         cout << setw(37) << left << "" << "\t\t   Main Menu Screen\n";
         cout << setw(37) << left << "" << "===========================================\n";
         cout << setw(37) << left << "" << "\t[1] Show Clients List\n";
-        cout << setw(37) << left << "" << "\t[2] Add New Clients\n";
+        cout << setw(37) << left << "" << "\t[2] Add New Client\n";
         cout << setw(37) << left << "" << "\t[3] Delete Client\n";
         cout << setw(37) << left << "" << "\t[4] Update Client Info\n";
         cout << setw(37) << left << "" << "\t[5] Find Client\n";

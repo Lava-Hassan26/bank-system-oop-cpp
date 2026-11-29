@@ -24,7 +24,7 @@ private:
     }
 
 public:
-    static void ShowClientsList()
+    static void ShowClientsListScreen()
     {
         if (!clsScreen::CheckAccessRights(clsUser::pShowClientsList))
             return;
