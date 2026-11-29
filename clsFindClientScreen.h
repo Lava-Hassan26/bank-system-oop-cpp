@@ -30,16 +30,18 @@ public:
     {
         if (!clsScreen::CheckAccessRights(clsUser::pFindClient))
             return;
-        _DrawScreenHeader("\tFind Client Screen");
-        string accountNumber = clsInputValidation::ReadString("\nEnter account number: ");
 
-        while (!clsBankClient::IsClientExists(accountNumber))
+        _DrawScreenHeader("\tFind Client Screen");
+
+        string accountNumber = clsInputValidation::ReadString("\nEnter account number: ");
+        clsBankClient client = clsBankClient::Find(accountNumber);
+
+        while (client.IsEmpty())
         {
             cout << "\nInvalid! Account number not found!\n";
             accountNumber = clsInputValidation::ReadString("\nEnter account number: ");
+            client = clsBankClient::Find(accountNumber);
         }
-
-        clsBankClient client = clsBankClient::Find(accountNumber);
 
         if (!client.IsEmpty())
         {
@@ -47,6 +49,6 @@ public:
             _PrintClientCard(client);
         }
         else
-            cout << "\nClient not found:\n";
+            cout << "\nClient not found.\n";
     }
 };
