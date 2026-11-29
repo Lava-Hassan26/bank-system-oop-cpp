@@ -8,6 +8,15 @@
 class clsAddNewUserScreen : protected clsScreen
 {
 private:
+    static bool _HasPermissionAccess(const string& prompt)
+    {
+        char answer = 'n';
+        cout << "\n" << prompt << " [Y/N]? ";
+        cin >> answer;
+
+        return (tolower((answer)) == 'y');
+    }
+
     static void _ReadUserInfo(clsUser& user)
     {
         user.SetFirstName(clsInputValidation::ReadString("Enter first name: "));
@@ -20,55 +29,35 @@ private:
 
     static int _ReadPermissions()
     {
-        int permissions = 0;
-        char answer = 'n';
-        cout << "\nDo you want to give full access? [Y/N]? ";
-        cin >> answer;
-
-        if (tolower(answer) == 'y')
+        if (_HasPermissionAccess("Do you want to give full access?"))
             return -1;
-        else
-        {
-            cout << "\nDo you want to give access to:\n";
-            cout << "\nShow Clients List? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pShowClientsList;
 
-            cout << "\nAdd New Clients? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pAddClient;
+        int permissions = 0;
+        cout << "\nDo you want to give access to:\n";
 
-            cout << "\nDelete Client? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pDeleteClient;
+        if (_HasPermissionAccess("Show Clients List?"))
+            permissions |= clsUser::enUserPermissions::pShowClientsList;
 
-            cout << "\nUpdate Client? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pUpdateClientInfo;
+        if (_HasPermissionAccess("Add New Client?"))
+            permissions |= clsUser::enUserPermissions::pAddClient;
 
-            cout << "\nFind Client? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pFindClient;
+        if (_HasPermissionAccess("Delete Client?"))
+            permissions |= clsUser::enUserPermissions::pDeleteClient;
 
-            cout << "\nTransactions? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pTransactions;
+        if (_HasPermissionAccess("Update Client?"))
+            permissions |= clsUser::enUserPermissions::pUpdateClientInfo;
 
-            cout << "\nManage Users? [Y/N]? ";
-            cin >> answer;
-            if (tolower(answer) == 'y')
-                permissions += clsUser::enUserPermissions::pManageUsers;
-        }
+        if (_HasPermissionAccess("Find Client?"))
+            permissions |= clsUser::enUserPermissions::pFindClient;
+
+        if (_HasPermissionAccess("Transactions?"))
+            permissions |= clsUser::enUserPermissions::pTransactions;
+
+        if (_HasPermissionAccess("Manage Users?"))
+            permissions |= clsUser::enUserPermissions::pManageUsers;
+
         return permissions;
-
     }
-
     static void _PrintUserCard(clsUser& user)
     {
         cout << "\nThe Following are the User Details";
@@ -88,6 +77,7 @@ public:
     static void AddNewUserScreen()
     {
         _DrawScreenHeader("\t  Add New User Screen");
+
         string username = clsInputValidation::ReadString("\nEnter username: ");
 
         while (clsUser::IsUserExists(username))
@@ -99,8 +89,7 @@ public:
         clsUser newUser = clsUser::GetAddNewUserObject(username);
         _ReadUserInfo(newUser);
 
-        clsUser::enSaveResultsMode saveResult;
-        saveResult = newUser.Save();
+        clsUser::enSaveResultsMode saveResult = newUser.Save();
 
         switch (saveResult)
         {
@@ -117,7 +106,7 @@ public:
         }
         case clsUser::enSaveResultsMode::svFailedUsernameExists:
         {
-            cout << "\nError! User cannot be saved because the username is already used!\n";
+            cout << "\nError! User cannot be saved because the username is already used.\n";
             break;
         }
         }
