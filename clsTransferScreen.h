@@ -20,7 +20,7 @@ private:
             if (transferAmount <= 0)
                 cout << "\nInvalid Amount! Enter an amount greater than 0.\n";
             else
-                cout << "\nThe Amount Exceeds the Balance!\n";
+                cout << "\nThe amount exceeds the balance.\n";
 
             cout << "\nEnter Transfer Amount: ";
             transferAmount = clsInputValidation::ReadDoubleNumber();
@@ -32,13 +32,14 @@ private:
     static string _ReadAccountNumber(string inputMessage)
     {
         string accountNumber = clsInputValidation::ReadString(inputMessage);
+        clsBankClient client = clsBankClient::Find(accountNumber);
 
-        while (!clsBankClient::IsClientExists(accountNumber))
+        while (client.IsEmpty())
         {
             cout << "\nClient with account number " << accountNumber << " not found!\n\n";
             accountNumber = clsInputValidation::ReadString(inputMessage);
+            client = clsBankClient::Find(accountNumber);
         }
-
         return accountNumber;
     }
 
@@ -57,39 +58,40 @@ public:
     {
         _DrawScreenHeader("\t   Transfer Screen");
 
-        string FromAccountNo = _ReadAccountNumber("Enter account number to transfer from: ");
+        string fromAccountNo = _ReadAccountNumber("Enter account number to transfer from: ");
 
-        clsBankClient sourceClient = clsBankClient::Find(FromAccountNo);
+        clsBankClient sourceClient = clsBankClient::Find(fromAccountNo);
         _PrintClientCard(sourceClient);
 
 
-        string ToAccountNo = _ReadAccountNumber("Enter account number to transfer to: ");
-        while (ToAccountNo == FromAccountNo)
+        string toAccountNo = _ReadAccountNumber("Enter account number to transfer to: ");
+        while (toAccountNo == fromAccountNo)
         {
             cout << "\nCannot transfer to the same account. Enter a different account number.\n\n";
-            ToAccountNo = _ReadAccountNumber("Enter account number to transfer to: ");
+            toAccountNo = _ReadAccountNumber("Enter account number to transfer to: ");
         }
 
-        clsBankClient destinationClient = clsBankClient::Find(ToAccountNo);
+        clsBankClient destinationClient = clsBankClient::Find(toAccountNo);
         _PrintClientCard(destinationClient);
 
         double transferAmount = _ReadTransferAmount(sourceClient);
         
-        char userChoice = 'y';
+        char userChoice = 'n';
         cout << "Are you sure you want to transfer this amount? [y/n]? ";
         cin >> userChoice;
 
         if (tolower(userChoice) == 'y')
         {
             if (sourceClient.Transfer(transferAmount, destinationClient))
-                cout << "\nTransfer Done successfully!\n\n";
+            {
+                cout << "\nTransfer done successfully.\n\n";
+                _PrintClientCard(sourceClient);
+                _PrintClientCard(destinationClient);
+            }
             else
-                cout << "\nTransfer Failed!\n\n";
-
-            _PrintClientCard(sourceClient);
-            _PrintClientCard(destinationClient);
+                cout << "\nTransfer failed.\n\n";
         }
         else
-            cout << "\nTransfer Cancelled!\n\n";
+            cout << "\nTransfer cancelled.\n\n";
     }
 };
