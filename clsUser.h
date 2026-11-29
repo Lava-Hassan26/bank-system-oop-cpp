@@ -9,6 +9,8 @@
 #include "clsUtil.h"
 #include "clsInputValidation.h"
 
+using namespace std;
+
 class clsUser : public clsPerson
 {
 private:
@@ -53,6 +55,7 @@ private:
     {
         fstream usersFile;
         usersFile.open(fileName, ios::out | ios::app);
+
         if (usersFile.is_open())
         {
             string line = _ConvertUserRecordToDataLine(user, delim);
@@ -149,7 +152,7 @@ private:
 
         vector<string> vLoginRegister = clsString::SplitString(dataLine, delim);
 
-        if (vLoginRegister.size() == 0)
+        if (vLoginRegister.size() < 4)
             return loginRegisterRecord;
 
         loginRegisterRecord.dateTime = vLoginRegister[0];
@@ -235,6 +238,7 @@ public:
             while (getline(usersFile, line))
             {
                 clsUser user = _ConvertDataLineToUserRecord(line, "#//#");
+
                 if (user._username == username)
                 {
                     usersFile.close();
@@ -257,6 +261,7 @@ public:
             while (getline(usersFile, line))
             {
                 clsUser user = _ConvertDataLineToUserRecord(line, "#//#");
+
                 if (user._username == username && user._password == password)
                 {
                     usersFile.close();
@@ -297,6 +302,8 @@ public:
             }
             else
                 return enSaveResultsMode::svFailedUsernameExists;
+        default:
+            return enSaveResultsMode::svFailedEmptyObject;
         }
     }
 
@@ -332,6 +339,7 @@ public:
     {
         if (this->_userPermissions == enUserPermissions::eAll)
             return true;
+
         if ((permission & this->_userPermissions) == permission)
             return true;
         else
@@ -373,8 +381,10 @@ public:
                     vLoginRegister.push_back(loginRegRecord);
                 }
             }
+
             loginRegisterFile.close();
         }
+
         return vLoginRegister;
     }
 };
