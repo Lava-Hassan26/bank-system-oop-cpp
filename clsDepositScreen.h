@@ -54,7 +54,7 @@ public:
 
         if (tolower(userChoice) == 'y')
         {
-            client.Deposite(depositAmount);
+            client.Deposit(depositAmount);
             cout << "\nDeposit Done successfully!\n\n";
         }
         else

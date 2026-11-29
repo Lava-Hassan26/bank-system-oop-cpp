@@ -173,7 +173,7 @@ private:
 
 		vector<string> vTransferRecord = clsString::SplitString(dataLine, delim);
 
-		if (vTransferRecord.size() == 0)
+		if (vTransferRecord.size() < 7)
 			return transferRegisterRecord;
 
 		transferRegisterRecord.dateTime = vTransferRecord[0];
@@ -264,6 +264,7 @@ public:
 	{
 		fstream clientsFile;
 		clientsFile.open("Clients.txt", ios::in);//Read Mode
+
 		if (clientsFile.is_open())
 		{
 			string Line;
@@ -366,8 +367,11 @@ public:
 		return totalBalances;
 	}
 
-	void Deposite(double amount)
+	void Deposit(double amount)
 	{
+		if (amount <= 0)
+			return;
+
 		_balance += amount;
 		Save();
 	}
@@ -391,8 +395,9 @@ public:
 			return false;
 
 		Withdraw(amount);
-		destinationClient.Deposite(amount);
+		destinationClient.Deposit(amount);
 		_TransferRegister(amount, destinationClient);
+
 		return true;
 	}
 
@@ -416,6 +421,7 @@ public:
 					vTransferRegister.push_back(transferRegisterRecord);
 				}
 			}
+
 			transferRegisterFile.close();
 		}
 
