@@ -36,13 +36,15 @@ public:
         _DrawScreenHeader("\t   Deposit Screen");
         
         string accountNumber = _ReadAccountNumber();
-        while (!clsBankClient::IsClientExists(accountNumber))
+        clsBankClient client = clsBankClient::Find(accountNumber);
+
+        while (client.IsEmpty())
         {
             cout << "\nClient with account number " << accountNumber << " not found!\n\n";
             accountNumber = _ReadAccountNumber();
+            client = clsBankClient::Find(accountNumber);
         }
 
-        clsBankClient client = clsBankClient::Find(accountNumber);
         _PrintClientCard(client);
 
         cout << "\nEnter Deposit Amount: ";
@@ -55,9 +57,9 @@ public:
         if (tolower(userChoice) == 'y')
         {
             client.Deposit(depositAmount);
-            cout << "\nDeposit Done successfully!\n\n";
+            cout << "\nDeposit done successfully.\n\n";
         }
         else
-            cout << "\nDeposit Cancelled!\n\n";
+            cout << "\nDeposit cancelled.\n\n";
     }
 };
