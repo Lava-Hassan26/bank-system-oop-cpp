@@ -3,6 +3,7 @@
 #include <string>
 #include <iomanip>
 #include "clsScreen.h"
+#include "clsUser.h"
 #include "clsInputValidation.h"
 #include "clsListUsersScreen.h"
 #include "clsAddNewUserScreen.h"
@@ -30,7 +31,7 @@ private:
         clsListUsersScreen::ShowUsersListScreen();
     }
 
-    static void _AddNewUsersScreen()
+    static void _AddNewUserScreen()
     {
         clsAddNewUserScreen::AddNewUserScreen();
     }
@@ -58,9 +59,9 @@ private:
         ManageUsersMenuScreen();
     }
 
-    static void _ExecuteManageUsersMenu(enManageUsersMenu userChoise)
+    static void _ExecuteManageUsersMenu(enManageUsersMenu userChoice)
     {
-        switch (userChoise)
+        switch (userChoice)
         {
         case enManageUsersMenu::ShowUsersList:
             system("cls");
@@ -70,7 +71,7 @@ private:
 
         case enManageUsersMenu::AddUser:
             system("cls");
-            _AddNewUsersScreen();
+            _AddNewUserScreen();
             _GoBackToManageUsersMenu();
             break;
 
