@@ -1,5 +1,7 @@
 #pragma once
 #include <iostream>
+#include <iomanip>
+#include <cstdlib>
 #include "clsScreen.h"
 #include "clsBankClient.h"
 #include "clsInputValidation.h"

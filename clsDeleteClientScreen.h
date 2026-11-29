@@ -7,7 +7,7 @@
 #include "clsBankClient.h"
 #include "clsInputValidation.h"
 
-class clsDeleteClientScreen : clsScreen
+class clsDeleteClientScreen : protected clsScreen
 {
 private:
     static void _PrintClientCard(clsBankClient& client)
