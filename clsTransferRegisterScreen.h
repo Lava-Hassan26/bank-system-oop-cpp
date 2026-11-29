@@ -9,7 +9,7 @@
 class clsTransferRegisterScreen : protected clsScreen
 {
 private:
-    static void PrintRegistersInfoHeader()
+    static void _PrintRegistersInfoHeader()
     {
         cout << setw(8) << left << "" << "\n\t__________________________________________________________________________________________________________________________________\n\n";
         cout << setw(8) << left << "" << "| " << left << setw(22) << "DateTime";
@@ -32,7 +32,7 @@ public:
 
         _DrawScreenHeader(title, subTitle);
 
-        PrintRegistersInfoHeader();
+        _PrintRegistersInfoHeader();
 
         if (vTransferRegisterRecord.size() == 0)
             cout << "\t\t\t\tNo Register Available In the System!\n";
