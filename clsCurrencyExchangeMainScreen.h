@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include "clsScreen.h"
+#include "clsCurrenciesListScreen.h"
 #include "clsInputValidation.h"
 
 using namespace std;
@@ -32,22 +33,22 @@ private:
         CurrencyExchangeMainMenuScreen();
     }
 
-    static void _ListCurrencies()
+    static void _CurrenciesListScreen()
+    {
+        clsCurrenciesListScreen::CurrenciesListScreen();
+    }
+
+    static void _FindCurrencyScreen()
     {
 
     }
 
-    static void _FindCurrency()
+    static void _UpdateRateScreen()
     {
 
     }
 
-    static void _UpdateRate()
-    {
-
-    }
-
-    static void _CurrencyCalculator()
+    static void _CurrencyCalculatorScreen()
     {
 
     }
@@ -58,25 +59,25 @@ private:
         {
         case enCurrencyMainMenu::ListCurrencies:
             system("cls");
-            _ListCurrencies();
+            _CurrenciesListScreen();
             _GoBackToCurrencyMainMenu();
             break;
 
         case enCurrencyMainMenu::FindCurrency:
             system("cls");
-            _FindCurrency();
+            _FindCurrencyScreen();
             _GoBackToCurrencyMainMenu();
             break;
 
         case enCurrencyMainMenu::UpdateRate:
             system("cls");
-            _UpdateRate();
+            _UpdateRateScreen();
             _GoBackToCurrencyMainMenu();
             break;
 
         case enCurrencyMainMenu::CurrencyCalculator:
             system("cls");
-            _CurrencyCalculator();
+            _CurrencyCalculatorScreen();
             _GoBackToCurrencyMainMenu();
             break;
 
