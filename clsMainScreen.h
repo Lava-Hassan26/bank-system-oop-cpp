@@ -2,26 +2,35 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
+#include "Global.h"
+#include "clsUser.h"
 #include "clsScreen.h"
 #include "clsBankClient.h"
 #include "clsInputValidation.h"
+#include "clsFindClientScreen.h"
 #include "clsClientsListScreen.h"
+#include "clsManageUsersScreen.h"
 #include "clsAddNewClientScreen.h"
 #include "clsDeleteClientScreen.h"
 #include "clsUpdateClientScreen.h"
-#include "clsFindClientScreen.h"
 #include "clsTransactionsScreen.h"
-#include "clsManageUsersScreen.h"
 #include "clsLoginRegisterScreen.h"
-#include "clsUser.h"
-#include "Global.h"
+#include "clsCurrencyExchangeMainScreen.h"
 
 using namespace std;
 
-class clsMainScreen :protected clsScreen
+class clsMainScreen : protected clsScreen
 {
 private:
-	enum enMainMenu { ClientsList = 1, AddClient, DeleteClient, UpdateClient, FindClient, Transactions, ManageUsers,LoginRegister, Logout };
+    enum enMainMenu {
+        ClientsList = 1, AddClient, DeleteClient, UpdateClient,
+        FindClient, Transactions, ManageUsers, LoginRegister, CurrencyExchange, Logout
+    };
+
+    static void _CurrencyExchangeScreen()
+    {
+        clsCurrencyExchangeMainScreen::CurrencyExchangeMainMenuScreen();
+    }
 
     static void _LoginRegisterScreen()
     {
@@ -127,6 +136,12 @@ private:
             _GoBackToMainMenu();
             break;
 
+        case enMainMenu::CurrencyExchange:
+            system("cls");
+            _CurrencyExchangeScreen();
+            _GoBackToMainMenu();
+            break;
+
         case enMainMenu::Logout:
             system("cls");
            _LogoutScreen();
@@ -138,8 +153,8 @@ private:
     {
         short userChoice = 0;
 
-        cout << setw(37) << left << "" << "Enter your choice [1-9]: ";
-        userChoice = clsInputValidation::ReadNumberBetween(1, 9);
+        cout << setw(37) << left << "" << "Enter your choice [1-10]: ";
+        userChoice = clsInputValidation::ReadNumberBetween(1, 10);
 
         return (enMainMenu)userChoice;
     }
@@ -149,19 +164,22 @@ private:
     {
         system("cls");
         _DrawScreenHeader("\t      Main Screen");
+
         cout << setw(37) << left << "" << "===========================================\n";
         cout << setw(37) << left << "" << "\t\t   Main Menu Screen\n";
         cout << setw(37) << left << "" << "===========================================\n";
-        cout << setw(37) << left << "" << "\t[1] Show Clients List\n";
-        cout << setw(37) << left << "" << "\t[2] Add New Client\n";
-        cout << setw(37) << left << "" << "\t[3] Delete Client\n";
-        cout << setw(37) << left << "" << "\t[4] Update Client Info\n";
-        cout << setw(37) << left << "" << "\t[5] Find Client\n";
-        cout << setw(37) << left << "" << "\t[6] Transactions\n";
-        cout << setw(37) << left << "" << "\t[7] Manage Users\n";
-        cout << setw(37) << left << "" << "\t[8] Login Register\n";
-        cout << setw(37) << left << "" << "\t[9] Logout\n";
+        cout << setw(37) << left << "" << "\t[1]  Show Clients List\n";
+        cout << setw(37) << left << "" << "\t[2]  Add New Client\n";
+        cout << setw(37) << left << "" << "\t[3]  Delete Client\n";
+        cout << setw(37) << left << "" << "\t[4]  Update Client Info\n";
+        cout << setw(37) << left << "" << "\t[5]  Find Client\n";
+        cout << setw(37) << left << "" << "\t[6]  Transactions\n";
+        cout << setw(37) << left << "" << "\t[7]  Manage Users\n";
+        cout << setw(37) << left << "" << "\t[8]  Login Register\n";
+        cout << setw(37) << left << "" << "\t[9]  CurrencyExchange\n";
+        cout << setw(37) << left << "" << "\t[10] Logout\n";
         cout << setw(37) << left << "" << "===========================================\n";
+
         _ExecuteMainMenu(_ReadMainMenuUserChoice());
     }
 };
