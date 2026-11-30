@@ -107,5 +107,8 @@
     <ClInclude Include="clsTransactionsScreen.h">
       <Filter>Header Files\Screens\Clients</Filter>
     </ClInclude>
+    <ClInclude Include="clsCurrency.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
