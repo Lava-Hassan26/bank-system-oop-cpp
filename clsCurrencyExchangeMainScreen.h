@@ -2,8 +2,9 @@
 #include <iostream>
 #include <iomanip>
 #include "clsScreen.h"
-#include "clsCurrenciesListScreen.h"
 #include "clsInputValidation.h"
+#include "clsFindCurrencyScreen.h"
+#include "clsCurrenciesListScreen.h"
 
 using namespace std;
 
@@ -40,7 +41,7 @@ private:
 
     static void _FindCurrencyScreen()
     {
-
+        clsFindCurrencyScreen::FindCurrencyScreen();
     }
 
     static void _UpdateRateScreen()
