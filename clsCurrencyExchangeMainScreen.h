@@ -5,6 +5,7 @@
 #include "clsInputValidation.h"
 #include "clsFindCurrencyScreen.h"
 #include "clsCurrenciesListScreen.h"
+#include "clsCurrencyCalculatorScreen.h"
 #include "clsUpdateCurrencyRateScreen.h"
 
 using namespace std;
@@ -52,7 +53,7 @@ private:
 
     static void _CurrencyCalculatorScreen()
     {
-
+        clsCurrencyCalculatorScreen::CurrencyCalculatorScreen();
     }
 
     static void _ExecuteMainMenu(enCurrencyMainMenu userChoice)

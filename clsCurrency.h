@@ -180,4 +180,17 @@ public:
 	{
 		return _LoadCurrenciesFromFile();
 	}
+
+	double ConvertToUSD(double amount)
+	{
+		return amount / GetRate();
+	}
+
+	double ConvertToAnotherCurrency(double amount, clsCurrency currencyTo)
+	{
+		if (clsString::UpperAllLetters(currencyTo.GetCurrencyCode()) == "USD")
+			return ConvertToUSD(amount);
+
+		return ConvertToUSD(amount) * currencyTo.GetRate();
+	}
 };
